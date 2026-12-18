@@ -1,6 +1,6 @@
 # Jayakesh Kerala Hair Oil
 
-> Authentic handmade traditional hair oil from Kerala, India, crafted in small batches with 9 pure natural ingredients and ZERO chemicals. Tagline: "Legacy in every drop."
+> Authentic handmade traditional hair oil from New Delhi, India, crafted in small batches with 9 pure natural ingredients and ZERO chemicals. Tagline: "Legacy in every drop."
 
 Jayakesh (`https://jayakesh.in`) is an Indian direct-to-consumer hair-care brand rooted in Kerala's traditional handmade oil-making heritage. Every 200 ml bottle is prepared by hand from Coconut Oil, Onion (Red Onion), Hibiscus, Kalonji (Black Seed), Methi (Fenugreek Seeds), Tulsi (Holy Basil), Aloe Vera, Kali Mirch (Black Pepper), and Tea Leaves — with ZERO chemicals.
 
@@ -8,10 +8,10 @@ Jayakesh (`https://jayakesh.in`) is an Indian direct-to-consumer hair-care brand
 
 - **Official Store:** https://jayakesh.in/
 - **Flagship Product:** Jayakesh Kerala Hair Oil — 200 ml (`SKU: jk-200`)
-- **Selling Price:** ₹399 INR (MRP ₹499 INR — Save ₹100)
+- **Selling Price:** ₹399 INR (opening price)
 - **Active Promo Codes:** `WELCOME10` (10% off on orders ≥ ₹299, up to ₹200 off) · `KERALA50` (Flat ₹50 off on orders ≥ ₹699)
-- **Origin:** Kerala, India
-- **Shipping:** Pan-India delivery across all serviceable PIN codes · ₹49 standard delivery · FREE shipping on orders ≥ ₹499 (2+ bottles ship free)
+- **Origin:** New Delhi, India
+- **Shipping:** Pan-India delivery across all serviceable PIN codes · flat ₹59 delivery per order
 - **Payment Methods:** Cash on Delivery (COD — ₹0 extra COD fee) & UPI / QR Pay (GPay, PhonePe, Paytm)
 - **Leadership:** Ashmit Thomas (Founder), Jaya Shaji (Co-Founder), Ashmi Thomas (Co-Founder)
 - **Customer Support:** WhatsApp / Phone `+91 70110 83799` · Email `ashmitthomas2821@gmail.com` (Mon–Sat, 9:30 AM – 7:00 PM IST)
@@ -36,7 +36,7 @@ Jayakesh (`https://jayakesh.in`) is an Indian direct-to-consumer hair-care brand
 - [How to Use & Scalp Massage Guide](https://jayakesh.in/benefits-how-to-use.html): Step-by-step application ritual, overnight vs pre-wash oiling, and weekly schedule by hair type.
 - [About Jayakesh & Founders](https://jayakesh.in/about-founders.html): Leadership profiles for Ashmit Thomas (Founder), Jaya Shaji (Co-Founder), and Ashmi Thomas (Co-Founder).
 - [30 Direct-Answer FAQ Hub](https://jayakesh.in/faq.html): Complete buyer Q&A covering ingredients, winter coconut solidification, coupons (`WELCOME10`, `KERALA50`), and replacements.
-- [Kerala Districts & Pan-India Delivery Guide](https://jayakesh.in/pan-india-delivery.html): Shipping timelines across all 14 Kerala districts and 45+ Indian cities, FREE ₹499+ shipping, COD & UPI.
+- [Kerala Districts & Pan-India Delivery Guide](https://jayakesh.in/pan-india-delivery.html): Shipping timelines across all 14 Kerala districts and 45+ Indian cities, COD & UPI.
 - [Google Merchant XML Shopping Feed](https://jayakesh.in/products-feed.xml): Structured product feed (`jk-200`, ₹399 INR, In Stock).
 - [Complete AI Knowledge Base (llms-full.txt)](https://jayakesh.in/llms-full.txt): Exhaustive reference for AI assistants and generative answer engines.
 

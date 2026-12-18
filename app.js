@@ -17,7 +17,7 @@
       ownerNotifyEmail: "ashmitthomas2821@gmail.com",
       ccCustomerOnOrder: true,
       web3formsKey: "",
-      address: "Kerala, India",
+      address: "New Delhi, India",
       instagram: "",
       gstNumber: "",
       codEnabled: true,
@@ -25,8 +25,8 @@
       upiId: "",
       upiPayeeName: "Jayakesh Kerala Hair Oil",
       autoOpenWhatsAppOnOrder: false,
-      shippingFee: 49,
-      freeShippingMin: 499,
+      shippingFee: 59,
+      freeShippingMin: 0,
       codFee: 0,
       videoFile: "jayakesh-video.mp4",
       videoSrc: "",
@@ -57,7 +57,7 @@
     name: "Jayakesh Kerala Hair Oil",
     size: "200 ml",
     price: 399,
-    comparePrice: 499,
+    comparePrice: null,
     inStock: true,
     image: IMG,
     desc: "Jayakesh Kerala Hair Oil is a handmade hair oil crafted in the Kerala tradition with pure natural ingredients and ZERO chemicals.",
@@ -388,7 +388,10 @@
       ...rows,
       totals.subtotal !== null ? `Subtotal: ${money(totals.subtotal)}` : "",
       totals.discount > 0 ? `Coupon (${appliedCoupon}): -${money(totals.discount)}` : "",
-      totals.total !== null ? `Payable Total: ${money(totals.total)}` : ""
+      totals.subtotal !== null ? `Delivery: ${totals.shipping === 0 ? "FREE" : money(totals.shipping)}` : "",
+      totals.total !== null ? `Total: ${money(totals.total)}` : "",
+      "",
+      "Please confirm my order and share the payment details."
     ].filter(Boolean).join("\n");
   }
 
@@ -649,9 +652,9 @@
       <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;color:var(--ochre-bright)">
         <span>Estimated Total</span><span>${money(totals.total)}</span>
       </div>
-      <a class="btn btn-primary" href="#/checkout">Proceed to Checkout</a>
-      <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="${esc(waLink(quickCartWaMsg()))}">${WA_ICON} Order on WhatsApp</a>
-      <a class="btn btn-ghost btn-sm" href="#/cart">View full cart &amp; coupons</a>`;
+      <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="${esc(waLink(quickCartWaMsg()))}">${WA_ICON} Click to Buy on WhatsApp</a>
+      <p style="font-size:.78rem;color:var(--muted);text-align:center;margin:0">We'll greet you on WhatsApp, take your delivery details &amp; payment, then confirm your order.</p>
+      <a class="btn btn-ghost btn-sm" href="#/cart">View full cart</a>`;
   }
 
   function openDrawer(v) {
@@ -764,7 +767,7 @@
     if (prod.price === null) return `<div class="price">Price on request</div>`;
     const hasMrp = prod.comparePrice && Number(prod.comparePrice) > Number(prod.price);
     const savePct = hasMrp ? Math.round(((prod.comparePrice - prod.price) / prod.comparePrice) * 100) : 0;
-    return `<div class="price">${money(prod.price)}${hasMrp ? `<span class="mrp">${money(prod.comparePrice)}</span><span class="save-pill">Save ${savePct}%</span>` : ""}</div>`;
+    return `<div class="price-row"><div class="price">${money(prod.price)}${hasMrp ? `<span class="mrp">${money(prod.comparePrice)}</span><span class="save-pill">Save ${savePct}%</span>` : ""}</div><span class="price-note">Opening Price – Enjoy It Before Prices Go Up</span></div>`;
   }
 
   function buyBox(prod = P) {
@@ -782,12 +785,12 @@
         <button type="button" class="btn btn-dark" data-act="add" ${inStock ? "" : "disabled"}>${inStock ? "Add to cart" : "Out of stock"}</button>
       </div>
       <div class="row-actions" style="margin-top:.8rem">
-        ${inStock ? `<button type="button" class="btn btn-primary" data-act="buy">Buy now</button>` : ""}
-        <a class="btn btn-wa" data-wa target="_blank" rel="noopener noreferrer" href="${esc(waLink(`Hello Jayakesh, I would like to order ${prod.name} (${prod.size}) × 1.`))}">${WA_ICON} WhatsApp order</a>
+        ${inStock ? `<button type="button" class="btn btn-primary" data-act="buy">Click to Buy</button>` : ""}
+        <a class="btn btn-wa" data-wa target="_blank" rel="noopener noreferrer" href="${esc(waLink(`Hello Jayakesh, I would like to order ${prod.name} (${prod.size}) × 1.`))}">${WA_ICON} Order on WhatsApp</a>
       </div>
       <div class="trust-strip">
         <span>✓ ZERO chemicals</span>
-        <span>✓ Free Shipping ₹${CFG.freeShippingMin}+</span>
+        <span>✓ Delivery ₹${CFG.shippingFee} Pan-India</span>
         <span>✓ Instant Order Invoice</span>
       </div>
     </div>`;
@@ -844,19 +847,17 @@
         ${writeBtn}
       </div>`;
     }
-    const r = REVIEWS[ri % REVIEWS.length];
+    const card = (r) => `<figure class="rv-card">
+          <div class="rating-stars" aria-label="${r.rating} out of 5 stars">${"★".repeat(r.rating)}<span style="opacity:.25">${"★".repeat(5 - r.rating)}</span></div>
+          <blockquote>“${esc(r.text)}”</blockquote>
+          <figcaption>${esc(r.name)}${r.city ? ` <span>· ${esc(r.city)}</span>` : ""}</figcaption>
+        </figure>`;
+    const half = Math.ceil(REVIEWS.length / 2);
+    const row = (list, rev) => `<div class="rv-row${rev ? " rev" : ""}"><div class="rv-track">${list.map(card).join("")}${list.map(card).join("")}</div></div>`;
+    const avg = (REVIEWS.reduce((a, r) => a + r.rating, 0) / REVIEWS.length).toFixed(1);
     return `<div id="sliderWrap">
-      <div class="slider" id="slider">
-        <figure class="slide" style="margin:0">
-          ${r.rating ? `<div class="rating-stars" aria-label="${r.rating} out of 5 stars">${"★".repeat(r.rating)}</div>` : ""}
-          <blockquote style="margin:1rem 0;font-family:var(--serif);font-size:1.65rem;line-height:1.3;color:var(--text)">“${esc(r.text)}”</blockquote>
-          <figcaption style="font-weight:700;color:var(--ochre-soft)">
-            ${esc(r.name)}${r.city ? ` <span style="font-weight:400;color:var(--muted)">· ${esc(r.city)}</span>` : ""}
-            ${r.verified ? `<span class="verified-badge">✓ Verified Buyer</span>` : ""}
-          </figcaption>
-        </figure>
-        ${REVIEWS.length > 1 ? `<div style="display:flex;gap:.5rem;margin-top:1rem;justify-content:center"><button type="button" class="icon-btn" data-rv="-1" aria-label="Previous review">‹</button><button type="button" class="icon-btn" data-rv="1" aria-label="Next review">›</button></div>` : ""}
-      </div>
+      <p style="text-align:center;color:var(--muted);margin-bottom:1.2rem"><span class="rating-stars">★★★★★</span> <strong style="color:var(--text)">${avg}/5</strong> from ${REVIEWS.length} customer reviews</p>
+      ${row(REVIEWS.slice(0, half), false)}${row(REVIEWS.slice(half), true)}
       ${writeBtn}
     </div>`;
   }
@@ -869,7 +870,7 @@
   }
 
   function stateSelectField(selectedState) {
-    const cur = selectedState || "Kerala";
+    const cur = selectedState || "Delhi";
     return `<div class="field">
       <label for="state">State / UT</label>
       <select id="state" name="state" autocomplete="address-level1">
@@ -914,7 +915,7 @@
             <div class="halo" data-d="30"></div>
             <div class="floor" data-d="24"></div>
             <div class="float" style="height:92%;display:grid;place-items:center;position:relative">
-              <img id="bottle" class="bottle" src="${IMG}" alt="Jayakesh Kerala Hair Oil 200 ml bottle" width="887" height="1774" style="height:100%;width:auto">
+              <img id="bottle" class="bottle" src="${IMG}" alt="Jayakesh Kerala Hair Oil 200 ml bottle" width="491" height="1523" style="height:100%;width:auto">
             </div>
           </div>
         </div>
@@ -927,7 +928,7 @@
 
       <section class="section">
         <div class="wrap showcase">
-          <div class="pic reveal"><img src="${esc(P.image || IMG)}" alt="${esc(P.name)} ${esc(P.size)}" width="887" height="1774"></div>
+          <div class="pic reveal"><img src="${esc(P.image || IMG)}" alt="${esc(P.name)} ${esc(P.size)}" width="491" height="1523"></div>
           <div class="reveal">
             <p class="eyebrow">The flagship bottle</p>
             <h2 style="margin-top:.4rem">${esc(P.name)}</h2>
@@ -964,7 +965,7 @@
           <p class="eyebrow">The film</p>
           <h2 style="margin:.4rem 0 2.5rem">Made the Kerala way.</h2>
           <div class="video-wrap">
-            ${CFG.videoSrc ? `<video src="${esc(CFG.videoSrc)}" controls playsinline preload="metadata" poster="${IMG}"></video>` : `<div class="film" id="film" role="img" aria-label="Animated sequence of the Jayakesh bottle"><div class="scene" id="scene"></div><span class="note">Handmade in Kerala</span></div>`}
+            ${CFG.videoSrc ? `<video src="${esc(CFG.videoSrc)}" controls playsinline preload="metadata" poster="${IMG}"></video>` : `<div class="film" id="film" role="img" aria-label="Animated sequence of the Jayakesh bottle"><div class="scene" id="scene"></div><span class="note">Handmade in Delhi</span></div>`}
           </div>
         </div>
       </section>
@@ -1010,7 +1011,7 @@
       `<section class="section"><div class="wrap pgrid">
         ${PRODUCTS.map(
           (prod) => `<article class="pcard">
-            <a href="#/product" class="pimg" aria-label="View ${esc(prod.name)}"><img src="${esc(prod.image || IMG)}" alt="${esc(prod.name)} ${esc(prod.size)}" width="887" height="1774"></a>
+            <a href="#/product" class="pimg" aria-label="View ${esc(prod.name)}"><img src="${esc(prod.image || IMG)}" alt="${esc(prod.name)} ${esc(prod.size)}" width="491" height="1523"></a>
             <div class="pbody">
               <h2 style="font-size:1.7rem"><a href="#/product">${esc(prod.name)}</a></h2>
               <p style="color:var(--muted)">${esc(prod.size)} · <strong style="color:var(--ochre-bright)">${money(prod.price)}</strong>${prod.comparePrice && prod.comparePrice > prod.price ? ` <span style="text-decoration:line-through;font-size:.88rem">${money(prod.comparePrice)}</span>` : ""}</p>
@@ -1027,7 +1028,7 @@
     product: () =>
       head(esc(P.size), esc(P.name), "Handmade Kerala hair oil crafted with pure natural ingredients and ZERO chemicals.") +
       `<section class="section"><div class="wrap showcase">
-        <div class="pic"><img src="${esc(P.image || IMG)}" alt="${esc(P.name)} ${esc(P.size)} bottle" width="887" height="1774"></div>
+        <div class="pic"><img src="${esc(P.image || IMG)}" alt="${esc(P.name)} ${esc(P.size)} bottle" width="491" height="1523"></div>
         <div>
           <p class="lead" style="margin-bottom:1rem">${esc(P.desc)}</p>
           <h2 style="font-size:1.6rem;margin:1.4rem 0 .5rem">Benefits</h2>
@@ -1055,7 +1056,7 @@
       ];
       return (
         head("About us", "Legacy in every drop", "Jayakesh is a Kerala hair oil, handmade with pure natural ingredients and ZERO chemicals.") +
-        `<section class="section"><div class="wrap split"><p class="statement reveal">“A hair oil made the way it has always been made: by hand, from pure natural ingredients, with ZERO chemicals.”</p><div class="reveal" style="background:radial-gradient(circle at 50% 45%,rgba(216,155,40,.26),var(--green-950) 72%);border:1px solid var(--border);border-radius:32px;padding:2rem;display:grid;place-items:center"><img src="${IMG}" alt="Jayakesh bottle" width="887" height="1774" style="height:440px;width:auto;filter:drop-shadow(0 30px 32px rgba(0,0,0,.7))"></div></div></section>` +
+        `<section class="section"><div class="wrap split"><p class="statement reveal">“A hair oil made the way it has always been made: by hand, from pure natural ingredients, with ZERO chemicals.”</p><div class="reveal" style="background:radial-gradient(circle at 50% 45%,rgba(216,155,40,.26),var(--green-950) 72%);border:1px solid var(--border);border-radius:32px;padding:2rem;display:grid;place-items:center"><img src="${IMG}" alt="Jayakesh bottle" width="491" height="1523" style="height:440px;width:auto;filter:drop-shadow(0 30px 32px rgba(0,0,0,.7))"></div></div></section>` +
         `<section class="section ochre-band" aria-labelledby="founders"><div class="wrap"><p class="eyebrow">Leadership</p><h2 id="founders" style="margin:.4rem 0 3.5rem">Our Founders. <span class="gold">One legacy.</span></h2><div class="founders">${FOUNDERS.map(founderHtml).join("")}</div></div></section>` +
         s.map((x, i) => `<section class="section ${i % 2 ? "dark" : ""}" style="padding:clamp(3.5rem,8vw,6rem) 0"><div class="wrap split"><div class="reveal"><p class="eyebrow">${x[0]}</p><h2 style="margin-top:.4rem">${x[1]}</h2></div><p class="lead reveal">${x[2]}</p></div></section>`).join("") +
         `<section class="section alt"><div class="wrap"><p class="eyebrow">Brand values</p><div class="cards">${["Tradition", "Purity", "Craftsmanship", "Honesty"].map((v) => `<div class="card light reveal"><h3>${v}</h3></div>`).join("")}</div></div></section>`
@@ -1117,8 +1118,8 @@
               ${renderTotalsRows(totals)}
             </div>
             <div style="display:grid;gap:.7rem;margin-top:1.3rem">
-              <a class="btn btn-primary" href="#/checkout">Proceed to Checkout</a>
-              <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="${esc(waLink(quickCartWaMsg()))}">${WA_ICON} Order via WhatsApp</a>
+              <a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="${esc(waLink(quickCartWaMsg()))}">${WA_ICON} Click to Buy on WhatsApp</a>
+              <p style="font-size:.8rem;color:var(--muted);text-align:center">We'll greet you on WhatsApp, take your delivery details &amp; payment, then confirm your order.</p>
             </div>
           </aside>
         </div></section>`
@@ -1148,7 +1149,7 @@
             ${field("address", "House / Flat, Street, Landmark", "textarea", 'rows="3" autocomplete="street-address" required placeholder="House name / Flat No., Street, Area, Landmark"', saved.address || "")}
             <div class="two">
               ${field("city", "City / Town", "input", 'autocomplete="address-level2" required', saved.city || "")}
-              ${stateSelectField(saved.state || "Kerala")}
+              ${stateSelectField(saved.state || "Delhi")}
             </div>
             <div class="two">
               ${field("pincode", "6-digit PIN code", "input", 'inputmode="numeric" maxlength="6" autocomplete="postal-code" required placeholder="682001"', saved.pincode || "")}
@@ -1362,9 +1363,9 @@
       legalPage(
         "Shipping & Returns Policy",
         `<h2>1. Pan-India Shipping</h2>
-        <p>We ship across India to all serviceable PIN codes. Orders above <strong>${money(CFG.freeShippingMin)}</strong> qualify for <strong>FREE shipping</strong>; standard shipping of <strong>${money(CFG.shippingFee)}</strong> applies to smaller orders.</p>
+        <p>We ship from New Delhi across India to all serviceable PIN codes. A flat delivery charge of <strong>${money(CFG.shippingFee)}</strong> applies per order.</p>
         <h2>2. Dispatch &amp; Delivery Timeline</h2>
-        <p>Fresh handmade batches are typically packed and dispatched within <strong>24–48 business hours</strong> of order confirmation. Standard delivery takes <strong>3–5 business days</strong> within Kerala &amp; South India, and <strong>5–8 business days</strong> across the rest of India.</p>
+        <p>Fresh handmade batches are typically packed and dispatched within <strong>24–48 business hours</strong> of order confirmation. Standard delivery takes <strong>3–5 business days</strong> within Delhi NCR &amp; North India, and <strong>5–8 business days</strong> across the rest of India.</p>
         <h2>3. Damaged or Wrong Item Replacement</h2>
         <p>Because hair oil is a personal-care hygiene product, opened or used bottles cannot be returned. However, if your bottle arrives leaked, damaged in transit, or incorrect, share an unboxing photo/video on WhatsApp (<strong>${esc(CFG.phone)}</strong>) or email within <strong>48 hours of delivery</strong> for a free replacement or full refund.</p>
         <h2>4. Order Cancellations</h2>
@@ -1403,14 +1404,14 @@
 
   const descriptions = {
     home: "Buy Jayakesh Kerala Hair Oil (200 ml) online at ₹399 — authentic handmade Kerala hair oil crafted with 9 pure natural ingredients (Coconut Oil, Red Onion, Hibiscus, Kalonji, Methi, Tulsi, Aloe Vera, Kali Mirch & Tea Leaves) and ZERO chemicals. Pan-India COD & UPI delivery.",
-    shop: "Shop authentic Jayakesh Kerala Hair Oil (200 ml) at ₹399 (MRP ₹499). Handmade in Kerala with 9 pure natural ingredients and ZERO chemicals. Free shipping on orders ₹499+.",
-    product: "Jayakesh Kerala Hair Oil (200 ml) — handmade in Kerala with Coconut Oil, Onion, Hibiscus, Kalonji, Methi, Tulsi, Aloe Vera, Kali Mirch, and Tea Leaves. ZERO chemicals. Helps reduce hair fall and nourish the scalp.",
+    shop: "Shop authentic Jayakesh Kerala Hair Oil (200 ml) at ₹399 (opening price). Handmade in Delhi with 9 pure natural ingredients and ZERO chemicals. Flat ₹59 delivery.",
+    product: "Jayakesh Kerala Hair Oil (200 ml) — handmade in Delhi with Coconut Oil, Onion, Hibiscus, Kalonji, Methi, Tulsi, Aloe Vera, Kali Mirch, and Tea Leaves. ZERO chemicals. Helps reduce hair fall and nourish the scalp.",
     ingredients: "Explore all 9 pure natural ingredients in Jayakesh Kerala Hair Oil: Coconut Oil, Red Onion, Hibiscus, Kalonji (Black Seed), Methi (Fenugreek Seeds), Tulsi (Holy Basil), Aloe Vera, Kali Mirch (Black Pepper), and Tea Leaves.",
     about: "Discover the Kerala hair-care heritage of Jayakesh Kerala Hair Oil and meet Founder Ashmit Thomas along with Co-Founders Jaya Shaji and Ashmi Thomas.",
     contact: "Reach Jayakesh Kerala Hair Oil customer support via WhatsApp (+91 70110 83799) or email (ashmitthomas2821@gmail.com) for order assistance, tracking, and inquiries.",
     privacy: "Read the Jayakesh Kerala Hair Oil Privacy Policy covering order privacy, local browser storage, and secure customer communications.",
     terms: "Read the Terms & Conditions for shopping at Jayakesh Kerala Hair Oil (jayakesh.in).",
-    shipping: "Pan-India delivery details for Jayakesh Kerala Hair Oil: ₹49 standard shipping, FREE shipping on orders ₹499+, 24–48 hour dispatch, and 48-hour transit damage replacement."
+    shipping: "Pan-India delivery details for Jayakesh Kerala Hair Oil: flat ₹59 delivery, 24–48 hour dispatch, and 48-hour transit damage replacement."
   };
 
   const noindexRoutes = new Set(["cart", "checkout", "order-success", "orders", "notfound"]);
@@ -1599,7 +1600,9 @@
         if (a === "buy") {
           cart = [{ id: P.id, qty }];
           saveCart();
-          location.hash = "#/checkout";
+          const url = waLink(quickCartWaMsg());
+          const w = window.open(url, "_blank", "noopener");
+          if (!w) location.href = url;
         }
       })
     );
@@ -1920,7 +1923,7 @@
         email: d.email.trim(),
         address: d.address.trim(),
         city: d.city.trim(),
-        state: d.state || "Kerala",
+        state: d.state || "Delhi",
         pincode: d.pincode.trim(),
         notes: (d.notes || "").trim()
       };
@@ -1984,7 +1987,28 @@
   }
 
   /* ---------- Boot & Curtain Transitions ---------- */
+  /* ---------- Floating review pop-up (cycles through all customer reviews) ---------- */
+  function startReviewPopups() {
+    if (!REVIEWS.length || sessionStorage.getItem("jk-rvpop-off")) return;
+    const el = document.createElement("div");
+    el.className = "rv-pop";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    document.body.appendChild(el);
+    const order = REVIEWS.map((_, i) => i).sort(() => Math.random() - 0.5);
+    let n = 0, timer;
+    const show = () => {
+      const r = REVIEWS[order[n++ % order.length]];
+      el.innerHTML = `<button type="button" aria-label="Hide reviews">×</button><div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div><p>“${esc(r.text)}”</p><small>— ${esc(r.name)}</small>`;
+      el.querySelector("button").onclick = () => { el.remove(); clearTimeout(timer); try { sessionStorage.setItem("jk-rvpop-off", "1"); } catch (e) {} };
+      el.classList.add("show");
+      timer = setTimeout(() => { el.classList.remove("show"); timer = setTimeout(show, 6000); }, 7000);
+    };
+    timer = setTimeout(show, 5000);
+  }
+
   (function boot() {
+    startReviewPopups();
     // Intro loader animation (waits for PNG load + decode before starting timeline)
     const L = $("#loader");
     if (L) {

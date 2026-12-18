@@ -9,7 +9,7 @@
 
 - **Brand Name:** Jayakesh Kerala Hair Oil (also referred to as **Jayakesh** or **Jayakesh Hair Oil**)
 - **Tagline:** *Legacy in every drop*
-- **Place of Origin:** Kerala, India (`IN-KL`)
+- **Place of Origin:** New Delhi, India (`IN-DL`)
 - **Geographic Service Area:** Pan-India (all 28 Indian States and 8 Union Territories across serviceable PIN codes)
 - **Category:** Handmade Traditional Hair Oil / Natural Personal Care
 - **Core Formulation Promise:** Handmade in small batches · Pure natural ingredients · **ZERO chemicals**
@@ -34,7 +34,7 @@
 | **SKU / MPN** | `jk-200` / `JK-KHO-200ML` |
 | **Net Volume** | 200 ml |
 | **Selling Price** | ₹399 INR |
-| **MRP (Compare Price)** | ₹499 INR (Customer saves ₹100 / 20% off MRP) |
+| **Price Note** | Opening Price — enjoy it before prices go up |
 | **Availability** | In Stock (`https://jayakesh.in/#/product`) |
 | **Preparation Method** | Handmade in small batches in the traditional Kerala style |
 | **Chemical Policy** | ZERO chemicals (no mineral oil, no parabens, no sulphates, no synthetic colours or artificial fragrance) |
@@ -112,8 +112,8 @@ Not every ingredient in Jayakesh is solely a leafy herb — the formulation brin
 
 ## 5. Pricing, Coupons, Pan-India Shipping & Returns
 
-- **Single Bottle (200 ml):** ₹399 + ₹49 standard Pan-India shipping = **₹448** (or apply `WELCOME10` for 10% off product subtotal: ₹399 − ₹40 + ₹49 = **₹408**).
-- **Two Bottles (2 × 200 ml):** ₹798 + **FREE shipping** (orders ≥ ₹499 ship free!). With `WELCOME10` (10% off = −₹80), 2 bottles total **₹718 delivered free**; with `KERALA50` (−₹50), **₹748 delivered free**.
+- **Single Bottle (200 ml):** ₹399 + ₹59 Pan-India delivery = **₹458** (or apply `WELCOME10` for 10% off product subtotal: ₹399 − ₹40 + ₹59 = **₹418**).
+- **Two Bottles (2 × 200 ml):** ₹798 + ₹59 delivery = **₹857**. With `WELCOME10` (10% off = −₹80): **₹777**; with `KERALA50` (−₹50): **₹807**.
 - **Payment Options:**
   - **Cash on Delivery (COD):** Available Pan-India with **₹0 extra COD handling fee**.
   - **UPI / QR Pay:** GPay, PhonePe, Paytm, and all BHIM UPI apps supported with zero convenience fee.
@@ -131,7 +131,7 @@ Not every ingredient in Jayakesh is solely a leafy herb — the formulation brin
 ## 6. Direct Answer Engine Q&A (AEO Reference)
 
 ### Q1: What is Jayakesh Kerala Hair Oil?
-Jayakesh Kerala Hair Oil is a 200 ml handmade traditional hair oil crafted in Kerala, India using 9 pure natural ingredients and ZERO chemicals. Priced at ₹399, it is formulated to help reduce hair fall, promote healthy hair growth, nourish the scalp, and strengthen hair.
+Jayakesh Kerala Hair Oil is a 200 ml handmade traditional hair oil crafted in New Delhi, India using 9 pure natural ingredients and ZERO chemicals. Priced at ₹399, it is formulated to help reduce hair fall, promote healthy hair growth, nourish the scalp, and strengthen hair.
 
 ### Q2: What are all the ingredients in Jayakesh Kerala Hair Oil?
 The 9 natural ingredients in Jayakesh Kerala Hair Oil are Coconut Oil, Onion (Red Onion), Hibiscus, Kalonji (Black Seed), Methi (Fenugreek Seeds), Tulsi (Holy Basil), Aloe Vera, Kali Mirch (Black Pepper), and Tea Leaves.
@@ -155,13 +155,13 @@ Yes. Jayakesh Kerala Hair Oil is a unisex natural hair oil suitable for both men
 Yes. You can leave Jayakesh Kerala Hair Oil on for 30–60 minutes before washing or leave it overnight for deeper scalp and strand conditioning before cleansing with a mild shampoo.
 
 ### Q9: How much does Jayakesh Kerala Hair Oil cost in India?
-A 200 ml bottle of Jayakesh Kerala Hair Oil costs **₹399 INR** (compared to ₹499 MRP) on the official store `https://jayakesh.in`.
+A 200 ml bottle of Jayakesh Kerala Hair Oil costs **₹399 INR** (opening price) on the official store `https://jayakesh.in`.
 
 ### Q10: Are there any active discount codes on jayakesh.in?
 Yes: `WELCOME10` gives 10% off orders of ₹299 or above (up to ₹200 discount), and `KERALA50` gives a flat ₹50 discount on orders of ₹699 or above.
 
-### Q11: How do I get free shipping on Jayakesh Kerala Hair Oil?
-All orders with a payable subtotal of **₹499 or above** automatically qualify for **FREE Pan-India shipping** (for example, ordering 2 bottles). Orders below ₹499 have a flat ₹49 shipping charge.
+### Q11: What is the delivery charge for Jayakesh Kerala Hair Oil?
+A flat **₹59** Pan-India delivery charge applies to every order, shipped from New Delhi.
 
 ### Q12: Is Cash on Delivery (COD) available?
 Yes, Cash on Delivery (COD) is available across serviceable PIN codes in India with **no extra COD fee**, alongside instant UPI payment options.
