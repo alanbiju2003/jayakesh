@@ -436,17 +436,20 @@
 
     if (w3Key) {
       const res = await fetch("https://api.web3forms.com/submit", {
+        signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(Object.assign({ access_key: w3Key }, payload))
       });
-      if (!res.ok) throw new Error("Email service returned " + res.status);
-      return res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.message || "Email service returned " + res.status);
+      return data;
     }
 
     if (!notifyEmail) return { skipped: true };
 
     const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(notifyEmail), {
+      signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(
@@ -460,7 +463,7 @@
       )
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.message || "Notification request failed");
+    if (!res.ok || data.success === false || data.success === "false") throw new Error(data.message || "Notification request failed");
     return data;
   }
 
@@ -726,6 +729,7 @@
         verified: Boolean((fd.orderId || "").trim())
       });
 
+      let sent = true;
       try {
         await sendOwnerEmail({
           _subject: `⭐ New Customer Review (${fd.rating}★) — ${fd.name.trim()}`,
@@ -738,10 +742,15 @@
           Config_Snippet_To_Approve: snippet
         });
       } catch (err) {
-        // Silent fallback
+        sent = false;
       }
       btn.disabled = false;
       btn.textContent = "Submit review";
+      if (!sent) {
+        msg.className = "alert bad";
+        msg.innerHTML = `Sorry, we couldn't send your review right now. Please <a href="${esc(waLink(`Hello Jayakesh, here is my review (${fd.rating}★): ${fd.text.trim()} — ${fd.name.trim()}`))}" target="_blank" rel="noopener noreferrer">send it to us on WhatsApp</a> instead.`;
+        return;
+      }
       e.target.reset();
       $$("#starsPick button").forEach((b) => b.classList.add("active"));
       $("#rvRating").value = "5";
