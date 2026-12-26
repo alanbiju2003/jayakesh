@@ -865,7 +865,7 @@
     const row = (list, rev) => `<div class="rv-row${rev ? " rev" : ""}"><div class="rv-track">${list.map(card).join("")}${list.map(card).join("")}</div></div>`;
     const avg = (REVIEWS.reduce((a, r) => a + r.rating, 0) / REVIEWS.length).toFixed(1);
     return `<div id="sliderWrap">
-      <p style="text-align:center;color:var(--muted);margin-bottom:1.2rem"><span class="rating-stars">★★★★★</span> <strong style="color:var(--text)">${avg}/5</strong> from ${REVIEWS.length} customer reviews</p>
+      <p style="text-align:center;color:var(--muted);margin-bottom:1.2rem"><span class="rating-stars">★★★★★</span> <strong style="color:var(--text)">${avg}/5</strong> from customer reviews</p>
       ${row(REVIEWS.slice(0, half), false)}${row(REVIEWS.slice(half), true)}
       ${writeBtn}
     </div>`;
