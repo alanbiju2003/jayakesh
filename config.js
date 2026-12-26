@@ -121,6 +121,7 @@ window.JAYAKESH_CONFIG = {
   // Add genuine customer reviews received via email here:
   // { name: "Anjali M.", city: "Kochi", rating: 5, text: "Amazing traditional scent and texture!", verified: true }
   reviews: [
+    { name: "Jayakesh customer", rating: 5, text: "I've been using this hair oil for almost 4 weeks now, and the results have been absolutely amazing! My hair fall has reduced significantly, and I can even see signs of new hair growth. I'm extremely happy and impressed with the results. Honestly, words are not enough to express my happiness and satisfaction. Highly recommended! ❤️" },
     { name: "Priya S.", rating: 5, text: "Been using it for 3 weeks and my hair fall has reduced noticeably. Smells lovely too, not too strong." },
     { name: "Ananya R.", rating: 5, text: "Texture is light, not sticky at all. Washes off easily with one shampoo. Happy with it." },
     { name: "Rohit M.", rating: 5, text: "Honestly didn't expect much but my scalp feels so much better. The itching is almost gone." },
