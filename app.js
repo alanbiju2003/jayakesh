@@ -435,11 +435,15 @@
     const w3Key = String(CFG.web3formsKey || "").trim();
 
     if (w3Key) {
+      // Web3Forms uses subject/replyto; FormSubmit's underscore fields (e.g. _cc) don't apply
+      const w3Payload = { access_key: w3Key, from_name: "Jayakesh Website", subject: payload._subject || "Jayakesh website message" };
+      if (payload._replyto) w3Payload.replyto = payload._replyto;
+      Object.keys(payload).forEach((k) => { if (k[0] !== "_") w3Payload[k] = payload[k]; });
       const res = await fetch("https://api.web3forms.com/submit", {
         signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.assign({ access_key: w3Key }, payload))
+        body: JSON.stringify(w3Payload)
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) throw new Error(data.message || "Email service returned " + res.status);

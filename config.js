@@ -24,7 +24,7 @@ window.JAYAKESH_CONFIG = {
   // (and CC's the customer's email automatically once activated).
   ownerNotifyEmail: "ashmitthomas2821@gmail.com",
   ccCustomerOnOrder: true,
-  web3formsKey: "", // Optional: paste a free key from https://web3forms.com if preferred over FormSubmit
+  web3formsKey: "bf5cdfcf-8015-4b2d-8cf6-029e522f5f29", // Optional: paste a free key from https://web3forms.com if preferred over FormSubmit
 
   // Checkout & Payment Settings
   codEnabled: true,
